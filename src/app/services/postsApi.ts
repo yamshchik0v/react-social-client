@@ -1,0 +1,44 @@
+import type { Post } from '../types'
+import { api } from './api'
+
+export const postsApi = api.injectEndpoints({
+  endpoints: builder => ({
+    createPost: builder.mutation<Post, { content: string }>({
+      query: postData => ({
+        url: '/posts',
+        method: 'POST',
+        body: postData,
+      }),
+    }),
+    getAllPosts: builder.query<Post[], void>({
+      query: () => ({
+        url: '/posts',
+        method: 'GET',
+      }),
+    }),
+    getPostById: builder.query<Post, string>({
+      query: id => ({
+        url: `/posts/${id}`,
+        method: 'GET',
+      }),
+    }),
+    deletePost: builder.mutation<Post, string>({
+      query: id => ({
+        url: `/posts/${id}`,
+        method: 'DELETE',
+      }),
+    }),
+  }),
+})
+export const {
+  useCreatePostMutation,
+  useGetPostByIdQuery,
+  useLazyGetPostByIdQuery,
+  useGetAllPostsQuery,
+  useLazyGetAllPostsQuery,
+  useDeletePostMutation,
+} = postsApi
+
+export const {
+  endpoints: { createPost, getPostById, getAllPosts, deletePost },
+} = postsApi
