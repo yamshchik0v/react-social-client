@@ -16,12 +16,14 @@ export const NavButton: FC<NavButtonProps> = ({
   size,
 }) => {
   return (
-    <Button
-      className='flex justify-start text-l shrink w-full'
-      icon={icon}
-      size={size}
-    >
-      <Link to={href}>{children}</Link>
-    </Button>
+    <Link to={href}>
+      <Button
+        className='flex justify-start text-l shrink w-full'
+        icon={icon}
+        size={size}
+      >
+        {children}
+      </Button>
+    </Link>
   )
 }

@@ -3,13 +3,18 @@ import { useGetPostByIdQuery } from '../../app/services/postsApi'
 import { Card } from '../../components/card'
 import { GoBack } from '../../components/go-back'
 import { CreateComment } from '../../components/create-comment'
+import { Spinner } from '@heroui/react'
 
 export const CurrentPost = () => {
   const params = useParams<{ id: string }>()
   const { data } = useGetPostByIdQuery(params?.id ?? '')
 
   if (!data) {
-    return <h2 className='text-center text-2xl'> Пост не существует 🔎</h2>
+    return (
+      <div className='w-full flex items-start justify-center'>
+        <Spinner size='md' />
+      </div>
+    )
   }
 
   const {

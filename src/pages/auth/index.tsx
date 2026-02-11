@@ -6,21 +6,21 @@ import { Register } from '../../features/user/register'
 export const Auth = () => {
   const [selected, setSelected] = useState('login')
   return (
-    <section className="flex items-center justify-center h-screen">
-      <div className="flex flex-col">
-        <Card className="max-w-full w-[340px] h-[450px]">
-          <CardBody className="overflow-hidden">
+    <section className='flex items-center justify-center h-screen'>
+      <div className='flex flex-col'>
+        <Card className='w-fit min-w-[320px] h-fit'>
+          <CardBody className='overflow-hidden'>
             <Tabs
               fullWidth={true}
-              size="md"
+              size='md'
               selectedKey={selected}
               onSelectionChange={key => setSelected(key as string)}
             >
-              <Tab key="login" title="Log In">
-                <Login setSelected={setSelected}/>
+              <Tab key='login' title='Log In'>
+                <Login setSelected={setSelected} />
               </Tab>
-              <Tab key="sign-up" title="Sign Up">
-                <Register setSelected={setSelected}/>
+              <Tab key='sign-up' title='Sign Up'>
+                <Register setSelected={setSelected} />
               </Tab>
             </Tabs>
           </CardBody>

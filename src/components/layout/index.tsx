@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import { Header } from '../header'
 import { Container } from '../container'
 import { Navbar } from '../nav-bar'
@@ -29,11 +29,6 @@ export const Layout = () => {
         </section>
         <section className='flex-2 p-4'>
           <Outlet />
-        </section>
-        <section className='flex p-4 max-md:self-end'>
-          {/* <div className='flex flex-col gap-5 max-md:w-full'>
-            {!user && <Profile />}
-          </div> */}
         </section>
       </Container>
     </>
